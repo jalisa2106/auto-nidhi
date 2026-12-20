@@ -517,7 +517,7 @@ const RTOPaymentsPage: React.FC = () => {
             <input
               className="form-input"
               type="text"
-              placeholder="Search by ID, file no., payee, remarks…"
+              placeholder="e.g. : F1001"
               value={search}
               onChange={e => { setSearch(e.target.value); setPage(1); }}
               style={{ paddingLeft: 34, width: '100%', boxSizing: 'border-box' }}

@@ -286,7 +286,7 @@ Remarks: ${remarks || 'None'}`,
           <div className="data-card" style={{ padding: '16px 20px', display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 8, padding: '6px 12px', minWidth: 260, flex: 1 }}>
               <Search size={16} color="#94a3b8" />
-              <input type="text" placeholder="Search by Policy No., Insurer..." value={search} onChange={e => { setSearch(e.target.value); setPage(1) }} disabled={loading} style={{ background: 'none', border: 'none', outline: 'none', fontSize: 13, width: '100%' }} />
+              <input type="text" placeholder="e.g. : ICICI Lombard" value={search} onChange={e => { setSearch(e.target.value); setPage(1) }} disabled={loading} style={{ background: 'none', border: 'none', outline: 'none', fontSize: 13, width: '100%' }} />
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
               <select value={statusFilter} onChange={e => { setStatusFilter(e.target.value as any); setPage(1); }} disabled={loading} style={{ border: '1px solid #e2e8f0', borderRadius: 8, padding: '6px 10px', fontSize: '0.8rem', fontWeight: 600 }}>

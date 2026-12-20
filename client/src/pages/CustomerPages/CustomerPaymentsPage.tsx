@@ -181,7 +181,7 @@ export default function CustomerPaymentsPage() {
               <Search size={16} color="#94a3b8" />
               <input
                 type="text"
-                placeholder="Search by File No., mode, or remarks…"
+                placeholder="e.g. : F1001"
                 value={search}
                 onChange={e => { setSearch(e.target.value); setPage(1) }}
                 style={{ background: 'none', border: 'none', outline: 'none', fontSize: 13, width: '100%', color: 'var(--gray-800)' }}

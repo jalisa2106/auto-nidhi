@@ -191,7 +191,7 @@ export default function InsuranceCompaniesPage() {
         <input
           className="form-input"
           style={{ maxWidth: 320 }}
-          placeholder="Search by company name…"
+          placeholder="e.g. : ICICI Lombard"
           value={search}
           onChange={e => setSearch(e.target.value)}
         />

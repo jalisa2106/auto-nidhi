@@ -493,7 +493,7 @@ export default function InsurancePaymentsPage() {
         <div style={{ flex: '1 1 220px', minWidth: 200 }}>
           <input
             className="form-input"
-            placeholder="Search by ID, file no., company, remarks, cheque / UTR…"
+            placeholder="e.g. : F1003"
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1) }}
             style={{ width: '100%' }}

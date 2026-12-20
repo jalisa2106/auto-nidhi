@@ -356,7 +356,7 @@ export default function UsersPage() {
           <input
             id="users-search"
             className="pay-filter-input"
-            placeholder="Name, email…"
+            placeholder="e.g. : Aditya Rao"
             value={search}
             onChange={e => { setSearch(e.target.value); setPage(1) }}
           />

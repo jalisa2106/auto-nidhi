@@ -126,7 +126,7 @@ export default function AccountantFilesPage() {
           <Search size={14} color="#94a3b8" style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)' }} />
           <input
             className="form-input"
-            placeholder="Search file#, customer, bank…"
+            placeholder="e.g. : F1001"
             value={search}
             onChange={e => setSearch(e.target.value)}
             style={{ paddingLeft: 32, height: 36 }}

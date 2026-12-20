@@ -336,7 +336,7 @@ Customer Submissions Remarks: ${remarks || 'None'}`,
               <TrendingUp size={16} color="#94a3b8" />
               <input
                 type="text"
-                placeholder="Search by File No. or Bank..."
+                placeholder="e.g. : HDFC Bank"
                 value={search}
                 onChange={e => { setSearch(e.target.value); setPage(1); }}
                 disabled={loading}

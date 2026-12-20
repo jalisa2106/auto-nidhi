@@ -152,7 +152,7 @@ export default function CommissionOutPage() {
       </div>
 
       <div className="pay-filter-row">
-        <div className="pay-filter-group grow"><span className="pay-filter-label">Search</span><input id="comm-out-search" className="pay-filter-input" placeholder="File no., payee name, remarks…" value={search} onChange={(e) => setSearch(e.target.value)} /></div>
+        <div className="pay-filter-group grow"><span className="pay-filter-label">Search</span><input id="comm-out-search" className="pay-filter-input" placeholder="e.g. : F1001" value={search} onChange={(e) => setSearch(e.target.value)} /></div>
         <button className="btn btn-outline btn-sm" style={{ display: 'flex', alignItems: 'center', gap: 6 }} onClick={() => { setExportMode('excel'); setExportModalOpen(true); }}><FileSpreadsheet size={14} /> Export Excel</button>
         <button className="btn btn-outline btn-sm" style={{ display: 'flex', alignItems: 'center', gap: 6 }} onClick={() => { setExportMode('pdf'); setExportModalOpen(true); }}><FileDown size={14} /> Export PDF</button>
         <div className="pay-filter-group"><span className="pay-filter-label">Payee Type</span><select id="comm-out-type-filter" className="pay-filter-input" value={filterType} onChange={(e) => { setFilterType(e.target.value); setPage(1) }}><option value="">All types</option>{PAYEE_TYPES.map((t) => <option key={t}>{t}</option>)}</select></div>

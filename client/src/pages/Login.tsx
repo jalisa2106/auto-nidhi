@@ -1,6 +1,13 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import API_BASE from '../lib/apiConfig'
+import {
+  DEMO_ROLE_ORDER,
+  DEMO_USERS,
+  loginAsDemoRole,
+  mockLoginWithCredentials,
+  persistDemoSession,
+  type DemoRole,
+} from '../mock/demoAuth'
 import AuthLayout from '../components/auth/AuthLayout'
 import AuthCard from '../components/auth/AuthCard'
 import BrandSection from '../components/auth/BrandSection'
@@ -75,48 +82,10 @@ const Login: React.FC = () => {
 
     try {
       setLoading(true)
-      const response = await fetch(`${API_BASE}/api/v1/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-      })
+      await new Promise((r) => setTimeout(r, 250))
 
-      const data = await response.json()
-
-      if (!response.ok) {
-        if (data.detail === 'Temporary credentials are expired.') {
-          setErrorMsg('Temporary credentials are expired.')
-          setShowResetLink(true)
-        } else if (response.status === 401) {
-          setErrorMsg('Invalid email or password. Please check your credentials and try again.')
-        } else {
-          setErrorMsg(data.detail || 'Login failed. Please try again.')
-        }
-        setLoading(false)
-        return
-      }
-
-      // Persist auth — always clear the OTHER storage first to prevent
-      // stale sessions (e.g. customer "remember me" bleeding into admin login).
-      const userPayload = JSON.stringify({
-        email:       data.user.email,
-        role:        data.user.role,
-        first_name:  data.user.first_name  || '',
-        last_name:   data.user.last_name   || '',
-        phone:       data.user.phone_number || '',
-        is_active:   data.user.is_active   ?? true,
-        last_login:  data.user.last_login  || new Date().toISOString(),
-        created_at:  data.user.created_at  || '',
-      })
-      if (remember) {
-        localStorage.setItem('an_current_user', userPayload)
-        sessionStorage.removeItem('an_current_user')   // clear any old session-only login
-      } else {
-        sessionStorage.setItem('an_current_user', userPayload)
-        localStorage.removeItem('an_current_user')     // clear any old "remember me" login
-      }
-      localStorage.setItem('user_role',    data.user.role)
-      localStorage.setItem('access_token', data.access_token || '')
+      const data = mockLoginWithCredentials(email, password)
+      persistDemoSession(data.user, remember)
 
       // Redirect by role
       const role = data.user.role
@@ -125,11 +94,21 @@ const Login: React.FC = () => {
       else if (role === 'data_entry') navigate('/staff/dashboard')
       else                            navigate('/dashboard')
 
-    } catch {
-      setErrorMsg('Unable to reach the server. Please check your connection and try again.')
     } finally {
       setLoading(false)
     }
+  }
+
+  const handleQuickLogin = async (role: DemoRole) => {
+    setErrorMsg(null)
+    setShowResetLink(false)
+    setEmailErr('')
+    setPassErr('')
+    setLoading(true)
+    await new Promise((r) => setTimeout(r, 180))
+    const user = loginAsDemoRole(role, true)
+    setLoading(false)
+    navigate(user.dashboardPath)
   }
 
   return (
@@ -137,6 +116,97 @@ const Login: React.FC = () => {
       <AuthCard>
         <h2 className="auth-title">Welcome Back</h2>
         <p className="auth-subtitle">Login to continue to Auto-Nidhi</p>
+
+        {/* Subtle interactive demo notice */}
+        <div
+          style={{
+            marginBottom: 16,
+            padding: '10px 12px',
+            borderRadius: 10,
+            background: '#eff6ff',
+            border: '1px solid #bfdbfe',
+            color: '#1e40af',
+            fontSize: '0.78rem',
+            lineHeight: 1.45,
+          }}
+        >
+          <strong>Interactive Portfolio Demo:</strong> Running entirely in your browser with synthetic mock data persisted in <code>localStorage</code>. No backend required.
+        </div>
+
+        {/* One-click quick login by role */}
+        <div style={{ marginBottom: 18 }}>
+          <div
+            style={{
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '0.06em',
+              color: '#64748b',
+              marginBottom: 8,
+            }}
+          >
+            Quick Demo Login (One Click)
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+            {DEMO_ROLE_ORDER.map((roleKey) => {
+              const user = DEMO_USERS[roleKey]
+              return (
+                <button
+                  key={roleKey}
+                  type="button"
+                  disabled={loading}
+                  onClick={() => handleQuickLogin(roleKey)}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'flex-start',
+                    gap: 2,
+                    padding: '9px 11px',
+                    borderRadius: 10,
+                    border: `1px solid ${user.accent}35`,
+                    background: `${user.accent}0d`,
+                    color: '#0f172a',
+                    cursor: loading ? 'not-allowed' : 'pointer',
+                    textAlign: 'left',
+                    transition: 'transform 0.12s ease, box-shadow 0.12s ease',
+                  }}
+                >
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.82rem', fontWeight: 700 }}>
+                    <span
+                      style={{
+                        width: 7,
+                        height: 7,
+                        borderRadius: '50%',
+                        background: user.accent,
+                        display: 'inline-block',
+                      }}
+                    />
+                    {user.designation}
+                  </span>
+                  <span style={{ fontSize: '0.7rem', color: '#475569' }}>
+                    {user.first_name} {user.last_name}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+            marginBottom: 14,
+            color: '#94a3b8',
+            fontSize: '0.72rem',
+            fontWeight: 600,
+          }}
+        >
+          <span style={{ flex: 1, height: 1, background: '#e2e8f0' }} />
+          OR USE ANY EMAIL &amp; PASSWORD
+          <span style={{ flex: 1, height: 1, background: '#e2e8f0' }} />
+        </div>
 
         {/* Inline error alert */}
         {errorMsg && (

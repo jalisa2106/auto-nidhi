@@ -281,7 +281,7 @@ export default function FinanceBanksPage() {
               id="finance-banks-search"
               className="pay-filter-input"
               style={{ paddingLeft: 32 }}
-              placeholder="Search by bank name or area…"
+              placeholder="e.g. : HDFC Bank"
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1) }}
             />

@@ -401,7 +401,7 @@ export default function PaymentInPage({ forceRole, forceAdmin }: PageProps = {})
           <input
             id="pay-in-search"
             className="pay-filter-input"
-            placeholder="File no., customer, remarks…"
+            placeholder="e.g. : F1001"
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1) }}
           />

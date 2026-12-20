@@ -125,7 +125,7 @@ export default function CustomerFilesPage() {
       {/* Filters Toolbar */}
       <div className="files-toolbar">
         <div className="search-box">
-          <input type="text" placeholder="Search by file number..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="search-input" />
+          <input type="text" placeholder="e.g. : F1001" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="search-input" />
         </div>
         <div className="filters-group">
           <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value as FileType)} className="filter-select">

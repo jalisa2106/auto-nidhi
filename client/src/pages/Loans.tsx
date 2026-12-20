@@ -468,7 +468,7 @@ export default function Loans() {
                     <Search size={14} color="var(--gray-400)" className="loans-search-icon" />
                     <input
                       type="text"
-                      placeholder="Search by name, ID, dealer…"
+                      placeholder="e.g. : Rakesh Sharma"
                       className="loans-search-input"
                       value={searchQuery}
                       onChange={e => setSearchQuery(e.target.value)}

@@ -715,15 +715,23 @@ export default function CustomerDetailPage() {
 
                     {isUploaded && (
                       <div style={{ display: 'flex', gap: 8, marginTop: 'auto', paddingTop: 12, borderTop: '1px solid #f1f5f9' }}>
-                        <a
-                          href={`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/api/v1/portal/documents/${doc.id}/download`}
-                          target="_blank"
-                          rel="noreferrer"
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const content = `Auto-Nidhi Portfolio Demo\nDocument: ${doc.label || doc.document_type}\nFile: ${doc.file_name || 'demo.pdf'}\nStatus: ${doc.status}`
+                            const blob = new Blob([content], { type: 'text/plain' })
+                            const url = URL.createObjectURL(blob)
+                            const a = document.createElement('a')
+                            a.href = url
+                            a.download = doc.file_name || `${doc.id}.txt`
+                            a.click()
+                            URL.revokeObjectURL(url)
+                          }}
                           className="btn btn-outline btn-xs"
                           style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: '.72rem', padding: '4px 8px' }}
                         >
                           <Eye size={12} /> View / Download
-                        </a>
+                        </button>
 
                         {doc.status === 'pending_review' && (
                           <div style={{ display: 'flex', gap: 4, marginLeft: 'auto' }}>

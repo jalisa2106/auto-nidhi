@@ -459,7 +459,7 @@ export default function CommissionInPage() {
           <input
             id="comm-in-search"
             className="pay-filter-input"
-            placeholder="File no., source name, remarks…"
+            placeholder="e.g. : F1001"
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1) }}
           />

@@ -367,7 +367,7 @@ export default function LoansPage() {
               </div>
               <div style={{ position:'relative' }}>
                 <Search size={14} style={{ position:'absolute', left:10, top:'50%', transform:'translateY(-50%)', color:'var(--gray-400)' }} />
-                <input id="loans-search" placeholder="Search loans…" value={search} onChange={e => { setSearch(e.target.value); setPage(1) }}
+                <input id="loans-search" placeholder="e.g. : F1001" value={search} onChange={e => { setSearch(e.target.value); setPage(1) }}
                   style={{ padding:'8px 12px 8px 32px', border:'1.5px solid var(--gray-200)', borderRadius:8, fontSize:'.85rem', outline:'none', fontFamily:'inherit', width:180, transition:'border-color .15s' }}
                   onFocus={e => (e.target.style.borderColor='var(--brand-500)')}
                   onBlur={e  => (e.target.style.borderColor='var(--gray-200)')} />

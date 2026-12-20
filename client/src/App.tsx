@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom'
+import DemoBanner from './components/app/DemoBanner'
 import { Suspense, lazy, Component, type ReactNode, type ErrorInfo } from 'react'
 
 // ── Public pages (eager — always needed) ──────────────────────────────
@@ -111,7 +112,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, EBState> {
               padding: '10px 22px', background: 'var(--brand-600)', color: '#fff',
               border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 600,
             }}
-            onClick={() => { this.setState({ hasError: false }); window.location.href = '/' }}
+            onClick={() => { this.setState({ hasError: false }); window.location.hash = '#/' }}
           >
             Go to Home
           </button>
@@ -124,8 +125,9 @@ class ErrorBoundary extends Component<{ children: ReactNode }, EBState> {
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <ErrorBoundary>
+        <DemoBanner />
         <Suspense fallback={<PageLoader />}>
           <Routes>
             {/* ── Public routes ── */}
@@ -227,7 +229,7 @@ function App() {
           </Routes>
         </Suspense>
       </ErrorBoundary>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 

@@ -418,7 +418,7 @@ export default function InsurancePaymentsPage({ forceRole, forceAdmin }: PagePro
       <div className="pay-filter-row">
         <div className="pay-filter-group grow">
           <span className="pay-filter-label">Search</span>
-          <input className="pay-filter-input" placeholder="File no., insurer profile identity, metadata..." value={search} onChange={(e) => { setSearch(e.target.value); setPage(1) }} />
+          <input className="pay-filter-input" placeholder="e.g. : F1003" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1) }} />
         </div>
         <div className="pay-filter-group">
           <span className="pay-filter-label">Policy Status</span>

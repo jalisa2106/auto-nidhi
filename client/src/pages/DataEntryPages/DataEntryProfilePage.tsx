@@ -3,7 +3,7 @@ import {
   User, Mail, Phone, Shield, Edit3, Save, X,
   Lock, Eye, EyeOff, Calendar, CheckCircle, Clock,
 } from 'lucide-react'
-import API_BASE from '../../lib/apiConfig'
+// Standalone demo: profile changes persist in localStorage
 
 // ── DB fields from SystemUser model ──────────────────────────────────────────
 interface UserProfile {
@@ -110,30 +110,11 @@ export default function DataEntryProfilePage() {
     if (!editForm.last_name.trim()) { showBanner('err', 'Last name is required.'); return }
     setSaving(true)
     try {
-      const token = localStorage.getItem('access_token')
-      const res = await fetch(`${API_BASE}/api/v1/auth/update-profile`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({
-          first_name: editForm.first_name.trim(),
-          last_name: editForm.last_name.trim(),
-          phone_number: editForm.phone_number.trim() || null,
-        }),
-      })
-      if (!res.ok) {
-        const d = await res.json()
-        showBanner('err', d.detail || 'Failed to update profile.')
-      } else {
-        writeCurrentUser(editForm)
-        setProfile({ ...editForm })
-        setEditing(false)
-        showBanner('ok', 'Profile updated successfully!')
-      }
-    } catch {
+      await new Promise((r) => setTimeout(r, 200))
       writeCurrentUser(editForm)
       setProfile({ ...editForm })
       setEditing(false)
-      showBanner('ok', 'Profile saved locally.')
+      showBanner('ok', 'Profile updated successfully! (Demo mode)')
     } finally {
       setSaving(false)
     }
@@ -145,22 +126,10 @@ export default function DataEntryProfilePage() {
     if (newPwd !== confPwd) { setPwdBanner({ type: 'err', msg: 'Passwords do not match.' }); return }
     setPwdSaving(true)
     try {
-      const token = localStorage.getItem('access_token')
-      const res = await fetch(`${API_BASE}/api/v1/auth/change-password`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ current_password: curPwd, new_password: newPwd }),
-      })
-      if (!res.ok) {
-        const d = await res.json()
-        setPwdBanner({ type: 'err', msg: d.detail || 'Failed to change password.' })
-      } else {
-        setPwdBanner({ type: 'ok', msg: 'Password changed successfully!' })
-        setCurPwd(''); setNewPwd(''); setConfPwd('')
-        setTimeout(() => { setPwdBanner(null); setPwdOpen(false) }, 2500)
-      }
-    } catch {
-      setPwdBanner({ type: 'err', msg: 'Server unreachable. Try again later.' })
+      await new Promise((r) => setTimeout(r, 200))
+      setPwdBanner({ type: 'ok', msg: 'Password changed successfully! (Demo mode)' })
+      setCurPwd(''); setNewPwd(''); setConfPwd('')
+      setTimeout(() => { setPwdBanner(null); setPwdOpen(false) }, 2000)
     } finally {
       setPwdSaving(false)
     }

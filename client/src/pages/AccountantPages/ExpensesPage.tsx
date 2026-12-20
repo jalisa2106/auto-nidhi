@@ -527,7 +527,7 @@ export default function ExpensesPage() {
             <div style={{ position: 'relative' }}>
               <Search size={14} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--gray-400)', pointerEvents: 'none' }} />
               <input
-                placeholder="Search ID, category, file, staff…"
+                placeholder="e.g. : Office Rent"
                 value={search}
                 onChange={(e) => { setSearch(e.target.value); resetPage() }}
                 style={{

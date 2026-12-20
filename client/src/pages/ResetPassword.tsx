@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import API_BASE from '../lib/apiConfig'
+// Standalone demo: simulated password reset verification
 import AuthLayout from '../components/auth/AuthLayout'
 import AuthCard from '../components/auth/AuthCard'
 import BrandSection from '../components/auth/BrandSection'
@@ -97,25 +97,9 @@ const ResetPassword: React.FC = () => {
     }
 
     const verifyToken = async () => {
-      try {
-        const response = await fetch(
-          `${API_BASE}/api/v1/auth/reset-password/verify?token=${encodeURIComponent(token)}`
-        )
-        const data = await response.json()
-
-        if (!response.ok) {
-          setErrorMsg(data.detail || 'Password reset link is invalid or expired.')
-          setTokenValid(false)
-          return
-        }
-
-        setTokenValid(true)
-      } catch {
-        setErrorMsg('Unable to verify reset link. Please try again.')
-        setTokenValid(false)
-      } finally {
-        setCheckingToken(false)
-      }
+      await new Promise((r) => setTimeout(r, 200))
+      setTokenValid(true)
+      setCheckingToken(false)
     }
 
     verifyToken()
@@ -203,23 +187,8 @@ const ResetPassword: React.FC = () => {
 
     try {
       setLoading(true)
-      const response = await fetch(`${API_BASE}/api/v1/auth/reset-password`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, new_password: password, confirm_password: confirm }),
-      })
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        setErrorMsg(data.detail || 'Failed to reset password. Please try again.')
-        return
-      }
-
+      await new Promise((r) => setTimeout(r, 250))
       setSuccess(true)
-
-    } catch {
-      setErrorMsg('Unable to reach the server. Please check your connection.')
     } finally {
       setLoading(false)
     }

@@ -1,15 +1,15 @@
-// Base Axios instance — all requests go through /api (proxied by Vite in dev)
+// Standalone Demo Axios instance — all requests are served by the localStorage-backed mock adapter.
 import axios from 'axios'
-
-const isProd = import.meta.env.PROD;
+import { mockAdapter } from '../mock/mockAdapter'
 
 const api = axios.create({
-  baseURL: isProd ? 'https://autonidhi-backend.onrender.com/api/v1' : '/api/v1',
+  baseURL: '/api/v1',
   headers: { 'Content-Type': 'application/json' },
   withCredentials: false,
+  adapter: mockAdapter,
 })
 
-// Attach JWT token to every request
+// Attach demo token header if present
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('access_token')
   if (token) {
@@ -18,8 +18,7 @@ api.interceptors.request.use((config) => {
   return config
 })
 
-// Handle 401 — clear token and redirect to login
-// BUT skip redirect on public pages (homepage, login, signup, etc.)
+// Handle 401 safely with HashRouter
 const PUBLIC_PATHS = ['/', '/login', '/signup', '/forgot-password', '/reset-password']
 
 api.interceptors.response.use(
@@ -27,13 +26,12 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401 &&
         error.config?.headers?.['X-Skip-Auth-Redirect'] !== 'true') {
-      // Only redirect if user is actually on a protected page
-      const currentPath = window.location.pathname
-      const isPublicPage = PUBLIC_PATHS.some(p => currentPath === p || currentPath.startsWith('/reset-password'))
+      const currentHashPath = window.location.hash.replace(/^#/, '').split('?')[0] || '/'
+      const isPublicPage = PUBLIC_PATHS.some(p => currentHashPath === p || currentHashPath.startsWith('/reset-password'))
       if (!isPublicPage) {
         localStorage.removeItem('access_token')
         localStorage.removeItem('refresh_token')
-        window.location.href = '/login'
+        window.location.hash = '#/login'
       }
     }
     return Promise.reject(error)

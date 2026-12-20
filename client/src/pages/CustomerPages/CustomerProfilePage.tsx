@@ -5,7 +5,7 @@ import {
   User, Mail, Phone, Shield, Edit3, Save, X, ArrowLeft,
   Lock, Eye, EyeOff, Calendar, CheckCircle, Clock,
 } from 'lucide-react'
-import API_BASE from '../../lib/apiConfig'
+import api from '../../api/axios'
 
 // ── DB fields: first_name, last_name, email, phone_number, is_active, last_login, created_at
 interface UserProfile {
@@ -111,33 +111,12 @@ export default function CustomerProfilePage() {
     if (!editForm.last_name.trim())  { showBanner('err', 'Last name is required.');  return }
     setSaving(true)
     try {
-      const token = localStorage.getItem('access_token')
-      const res = await fetch(`${API_BASE}/api/v1/auth/update-profile`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({
-          first_name:   editForm.first_name.trim(),
-          last_name:    editForm.last_name.trim(),
-          phone_number: editForm.phone_number.trim() || null,
-        }),
-      })
-      if (!res.ok) {
-        const d = await res.json()
-        showBanner('err', d.detail || 'Failed to update profile.')
-      } else {
-        writeCurrentUser(editForm)
-        setProfile({ ...editForm })
-        setEditing(false)
-        // Dispatch event to notify header to refresh
-        window.dispatchEvent(new CustomEvent('user-profile-updated', { detail: editForm }))
-        showBanner('ok', 'Profile updated successfully!')
-      }
-    } catch {
-      // API not yet wired — save locally
+      await new Promise((r) => setTimeout(r, 200))
       writeCurrentUser(editForm)
       setProfile({ ...editForm })
       setEditing(false)
-      showBanner('ok', 'Profile saved locally.')
+      window.dispatchEvent(new CustomEvent('user-profile-updated', { detail: editForm }))
+      showBanner('ok', 'Profile updated successfully! (Demo mode)')
     } finally {
       setSaving(false)
     }
@@ -149,22 +128,10 @@ export default function CustomerProfilePage() {
     if (newPwd !== confPwd) { setPwdBanner({ type: 'err', msg: 'Passwords do not match.' }); return }
     setPwdSaving(true)
     try {
-      const token = localStorage.getItem('access_token')
-      const res = await fetch(`${API_BASE}/api/v1/auth/change-password`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ current_password: curPwd, new_password: newPwd }),
-      })
-      if (!res.ok) {
-        const d = await res.json()
-        setPwdBanner({ type: 'err', msg: d.detail || 'Failed to change password.' })
-      } else {
-        setPwdBanner({ type: 'ok', msg: 'Password changed successfully!' })
-        setCurPwd(''); setNewPwd(''); setConfPwd('')
-        setTimeout(() => { setPwdBanner(null); setPwdOpen(false) }, 2500)
-      }
-    } catch {
-      setPwdBanner({ type: 'err', msg: 'Server unreachable. Try again later.' })
+      await new Promise((r) => setTimeout(r, 200))
+      setPwdBanner({ type: 'ok', msg: 'Password changed successfully! (Demo mode)' })
+      setCurPwd(''); setNewPwd(''); setConfPwd('')
+      setTimeout(() => { setPwdBanner(null); setPwdOpen(false) }, 2000)
     } finally {
       setPwdSaving(false)
     }
@@ -178,21 +145,11 @@ export default function CustomerProfilePage() {
     }
     setStaffChangeSubmitting(true)
     try {
-      const token = localStorage.getItem('access_token')
-      const res = await fetch(`${API_BASE}/api/v1/customer/modification-requests`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ request_type: 'staff_change', reason: staffChangeReason }),
-      })
-      if (!res.ok) {
-        const d = await res.json()
-        setStaffChangeBanner({ type: 'err', msg: d.detail || 'Failed to submit request.' })
-      } else {
-        setStaffChangeBanner({ type: 'ok', msg: 'Your request has been sent to AutoNidhi. You will be notified once reviewed.' })
-        setStaffChangeReason('')
-      }
+      await api.post('/customer/modification-requests', { request_type: 'staff_change', reason: staffChangeReason })
+      setStaffChangeBanner({ type: 'ok', msg: 'Your request has been sent to AutoNidhi (demo mode).' })
+      setStaffChangeReason('')
     } catch {
-      setStaffChangeBanner({ type: 'err', msg: 'Server unreachable. Try again later.' })
+      setStaffChangeBanner({ type: 'err', msg: 'Failed to submit request.' })
     } finally {
       setStaffChangeSubmitting(false)
     }

@@ -272,7 +272,7 @@ export default function RequestsPage() {
           <Search size={16} color="#94a3b8" />
           <input 
             type="text" 
-            placeholder="Search by customer, mobile, registration..." 
+            placeholder="e.g. : Rakesh Sharma" 
             value={search} 
             onChange={e => { setSearch(e.target.value); setPage(1) }} 
             disabled={loading} 

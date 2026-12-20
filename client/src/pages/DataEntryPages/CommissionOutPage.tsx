@@ -277,7 +277,8 @@ export default function CommissionOutPage() {
 
     // Load brokers
     brokersApi.list().then(res => {
-      setBrokers((res.data || []).map((b: any) => ({
+      const list = Array.isArray(res) ? res : (res?.data || [])
+      setBrokers(list.map((b: any) => ({
         label: b.broker_name,
         value: b.broker_name
       })))
@@ -285,7 +286,8 @@ export default function CommissionOutPage() {
 
     // Load dealers
     dealersApi.list().then(res => {
-      setDealers((res.data || []).map((d: any) => ({
+      const list = Array.isArray(res) ? res : (res?.data || [])
+      setDealers(list.map((d: any) => ({
         label: `${d.showroom_name} (${d.name})`,
         value: `${d.showroom_name} (${d.name})`
       })))
@@ -536,7 +538,7 @@ export default function CommissionOutPage() {
           <input
             id="comm-out-search"
             className="pay-filter-input"
-            placeholder="File no., payee name, remarks…"
+            placeholder="e.g. : F1001"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />

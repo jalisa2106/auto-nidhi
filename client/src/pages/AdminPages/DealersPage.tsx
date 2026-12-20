@@ -265,7 +265,7 @@ export default function DealersPage() {
       <div className="pay-filter-row">
         <div className="pay-filter-group grow">
           <span className="pay-filter-label">Search</span>
-          <input className="pay-filter-input" placeholder="Search by name, showroom franchise, area location..." value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
+          <input className="pay-filter-input" placeholder="e.g. : Auto Hub" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
         </div>
         <div className="pay-filter-group" style={{ width: 180 }}>
           <span className="pay-filter-label">Network Status</span>

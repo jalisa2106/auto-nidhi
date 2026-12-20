@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import path from 'path'
 
 export default defineConfig({
+  base: '/auto-nidhi/',
   plugins: [react()],
   resolve: {
     alias: {
@@ -28,12 +29,13 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (!id.includes('node_modules')) return undefined
-          if (id.includes('/antd/') || id.includes('/@ant-design/')) return 'vendor-antd'
-          if (id.includes('/recharts/') || id.includes('/d3') || id.includes('/victory')) return 'vendor-charts'
-          if (id.includes('/jspdf') || id.includes('/jspdf-autotable') || id.includes('/xlsx') || id.includes('/jszip')) return 'vendor-export'
-          if (id.includes('/react/') || id.includes('/react-dom/') || id.includes('/react-router')) return 'vendor-react'
-          if (id.includes('/lucide')) return 'vendor-icons'
+          const nid = id.replace(/\\/g, '/')
+          if (!nid.includes('node_modules')) return undefined
+          if (nid.includes('/node_modules/react/') || nid.includes('/node_modules/react-dom/') || nid.includes('/node_modules/react-router') || nid.includes('/node_modules/scheduler/')) return 'vendor-react'
+          if (nid.includes('/node_modules/antd/') || nid.includes('/node_modules/@ant-design/')) return 'vendor-antd'
+          if (nid.includes('/node_modules/recharts/') || nid.includes('/node_modules/d3') || nid.includes('/node_modules/victory')) return 'vendor-charts'
+          if (nid.includes('/node_modules/jspdf') || nid.includes('/node_modules/xlsx') || nid.includes('/node_modules/jszip')) return 'vendor-export'
+          if (nid.includes('/node_modules/lucide-react/')) return 'vendor-icons'
           return 'vendor-misc'
         }
       }

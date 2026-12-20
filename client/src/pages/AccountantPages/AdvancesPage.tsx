@@ -442,7 +442,7 @@ export default function AdvancesPage() {
             <input
               className="form-input"
               style={{ paddingLeft: 34 }}
-              placeholder="Search ID, party, purpose, UTR/cheque, remarks…"
+              placeholder="e.g. : Auto Hub"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />

@@ -1,5 +1,5 @@
-import API_BASE from '../lib/apiConfig'
 import api from './axios'
+import { clearDemoSession, mockLoginWithCredentials, persistDemoSession } from '../mock/demoAuth'
 
 interface LoginPayload {
   email: string
@@ -46,48 +46,20 @@ interface ExpenseActionResponse {
   id?: string
 }
 
-const expensesBaseUrl = `${API_BASE}/api/expenses`
 const skipAuthRedirectConfig = {
   headers: { 'X-Skip-Auth-Redirect': 'true' },
 }
 
-const getAuthHeaders = () => {
-  const token = localStorage.getItem('access_token')
-  return {
-    'Content-Type': 'application/json',
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-  }
-}
-
-const requestJson = async <T>(url: string, options: RequestInit = {}): Promise<T> => {
-  const response = await fetch(url, {
-    ...options,
-    headers: {
-      ...getAuthHeaders(),
-      ...(options.headers || {}),
-    },
-  })
-
-  if (!response.ok) {
-    const errorText = await response.text()
-    throw new Error(errorText || 'Request failed')
-  }
-
-  return response.json() as Promise<T>
-}
-
 export const authApi = {
   login: async (payload: LoginPayload): Promise<TokenResponse> => {
-    const { data } = await api.post<TokenResponse>('/auth/login/', payload)
-    localStorage.setItem('access_token', data.access_token)
-    localStorage.setItem('refresh_token', data.refresh_token)
+    const data = mockLoginWithCredentials(payload.email, payload.password)
+    persistDemoSession(data.user, true)
     return data
   },
 
   logout: () => {
-    localStorage.removeItem('access_token')
-    localStorage.removeItem('refresh_token')
-    window.location.href = '/login'
+    clearDemoSession()
+    window.location.hash = '#/login'
   },
 
   me: async () => {
@@ -409,27 +381,23 @@ export const companySettingsApi = {
 
 export const expensesApi = {
   list: async (): Promise<Expense[]> => {
-    return requestJson<Expense[]>(expensesBaseUrl)
+    const { data } = await api.get<Expense[]>('/expenses')
+    return data
   },
 
   create: async (payload: ExpenseCreatePayload): Promise<ExpenseActionResponse> => {
-    return requestJson<ExpenseActionResponse>(expensesBaseUrl, {
-      method: 'POST',
-      body: JSON.stringify(payload),
-    })
+    const { data } = await api.post<ExpenseActionResponse>('/expenses', payload, skipAuthRedirectConfig)
+    return data
   },
 
   update: async (id: string, payload: ExpenseUpdatePayload): Promise<ExpenseActionResponse> => {
-    return requestJson<ExpenseActionResponse>(`${expensesBaseUrl}/${id}`, {
-      method: 'PATCH',
-      body: JSON.stringify(payload),
-    })
+    const { data } = await api.patch<ExpenseActionResponse>(`/expenses/${id}`, payload, skipAuthRedirectConfig)
+    return data
   },
 
   delete: async (id: string): Promise<ExpenseActionResponse> => {
-    return requestJson<ExpenseActionResponse>(`${expensesBaseUrl}/${id}`, {
-      method: 'DELETE',
-    })
+    const { data } = await api.delete<ExpenseActionResponse>(`/expenses/${id}`, skipAuthRedirectConfig)
+    return data
   },
 }
 

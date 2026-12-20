@@ -101,7 +101,7 @@ export default function Applications() {
           <div className="header-actions">
             <div className="search-container">
               <Search size={16} color="var(--gray-400)" className="search-icon" />
-              <input type="text" placeholder="Search File No. or Name..." className="search-input" />
+              <input type="text" placeholder="e.g. : F1001" className="search-input" />
             </div>
             <button className="new-app-btn" onClick={() => navigate('/files/new')}>
               <Plus size={16} /> New Application

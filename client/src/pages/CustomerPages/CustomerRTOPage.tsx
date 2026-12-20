@@ -327,7 +327,7 @@ export default function CustomerRTOPage() {
               <PlusCircle size={16} color="#94a3b8" />
               <input
                 type="text"
-                placeholder="Search by File No., district..."
+                placeholder="e.g. : MH-12"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 style={{ background: 'none', border: 'none', outline: 'none', fontSize: 13, width: '100%', color: 'var(--gray-800)' }}

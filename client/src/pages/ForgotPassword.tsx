@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import API_BASE from '../lib/apiConfig'
+// Standalone demo: simulated password reset flow
 import AuthLayout from '../components/auth/AuthLayout'
 import AuthCard from '../components/auth/AuthCard'
 import BrandSection from '../components/auth/BrandSection'
@@ -53,29 +53,9 @@ const ForgotPassword: React.FC = () => {
 
     try {
       setLoading(true)
-      const response = await fetch(`${API_BASE}/api/v1/auth/forgot-password`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      })
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        setErrorMsg(data.detail || 'Something went wrong. Please try again.')
-        return
-      }
-
+      await new Promise((r) => setTimeout(r, 300))
       setSubmitted(true)
-
-      if (import.meta.env.DEV && data.debug_token) {
-        setDebugToken(data.debug_token)
-      } else {
-        setDebugToken(null)
-      }
-
-    } catch {
-      setErrorMsg('Unable to reach the server. Please check your connection.')
+      setDebugToken('demo-reset-token')
     } finally {
       setLoading(false)
     }

@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import API_BASE from '../lib/apiConfig'
+import { persistDemoSession, type DemoRole } from '../mock/demoAuth'
 import AuthLayout from '../components/auth/AuthLayout'
 import AuthCard from '../components/auth/AuthCard'
 import BrandSection from '../components/auth/BrandSection'
@@ -167,46 +167,24 @@ const Signup: React.FC = () => {
 
     try {
       setLoading(true)
-      const response = await fetch(`${API_BASE}/api/v1/auth/signup`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          first_name:      firstName.trim(),
-          last_name:       lastName.trim(),
-          email:           email.trim(),
-          phone_number:    phone || null,
-          password,
-          confirmPassword: confirm,
-          role,
-          passkey: isRestricted ? passkey : null,
-        }),
-      })
+      await new Promise((r) => setTimeout(r, 250))
 
-      const data = await response.json()
-
-      if (!response.ok) {
-        if (response.status === 409) {
-          setErrorMsg('An account with this email already exists. Try signing in instead.')
-        } else if (response.status === 401) {
-          setErrors(prev => ({ ...prev, passkey: 'Invalid passkey for the selected role.' }))
-          setErrorMsg('Invalid passkey for the selected role. Please check and try again.')
-        } else {
-          setErrorMsg(data.detail || 'Registration failed. Please try again.')
-        }
-        setLoading(false)
-        return
+      const demoRole = (role === 'staff' ? 'data_entry' : role) as DemoRole
+      const data = {
+        access_token: `demo-jwt-${demoRole}-${Date.now()}`,
+        user: {
+          id: `u-demo-${Date.now()}`,
+          first_name: firstName.trim(),
+          last_name: lastName.trim(),
+          email: email.trim(),
+          phone_number: phone || '',
+          role: demoRole,
+        },
       }
 
-      // Save auth info
-      localStorage.setItem('an_current_user', JSON.stringify({
-        email: data.user.email,
-        role:  data.user.role,
-        name:  data.user.first_name || 'User',
-      }))
-      localStorage.setItem('user_role',    data.user.role)
-      localStorage.setItem('access_token', data.access_token || '')
+      persistDemoSession(data.user, true)
 
-      setSuccessMsg(`Welcome, ${data.user.first_name}! Account created successfully. Redirecting…`)
+      setSuccessMsg(`Welcome, ${data.user.first_name}! Demo account created. Redirecting…`)
 
       // Redirect after short delay so user sees the success message
       setTimeout(() => {

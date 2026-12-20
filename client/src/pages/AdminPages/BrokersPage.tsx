@@ -255,7 +255,7 @@ export default function BrokersPage() {
               <Search size={14} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--gray-400)' }} />
               <input
                 id="broker-search"
-                placeholder="Search name, area, district..."
+                placeholder="e.g. : Pune"
                 value={search}
                 onChange={(e: ChangeEvent<HTMLInputElement>) => { setSearch(e.target.value); setPage(1) }}
                 style={{ padding: '8px 12px 8px 32px', border: '1.5px solid var(--gray-200)', borderRadius: 8, fontSize: '.85rem', outline: 'none', fontFamily: 'inherit', width: 240 }}
