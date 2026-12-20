@@ -2,7 +2,7 @@
 // Auto-Nidhi Portfolio Demo — localStorage-backed synthetic database
 // All names, emails, phone numbers, and financial figures are 100% synthetic.
 
-const DB_STORAGE_KEY = 'an_demo_db_v3'
+const DB_STORAGE_KEY = 'an_demo_db_v4'
 
 export interface DemoDatabase {
   customers: any[]
@@ -742,7 +742,7 @@ function createInitialDb(): DemoDatabase {
     insurance_payments: [
       {
         id: 'ip-001', file_number: 'F1003', customer_name: 'Vikram Patil',
-        payee_name: 'New India Assurance', insurance_company: 'New India Assurance',
+        payee_name: 'New India Assurance', insurance_company: 'New India Assurance', company_name: 'New India Assurance',
         policy_number: 'NIA-2025-88412', insurance_type: 'Third Party',
         amount: 12200, mode: 'NEFT', payment_date: '2025-10-13',
         valid_from: '2025-10-13', valid_to: '2026-12-28',
@@ -750,7 +750,7 @@ function createInitialDb(): DemoDatabase {
       },
       {
         id: 'ip-002', file_number: 'F1007', customer_name: 'Priya Shah',
-        payee_name: 'ICICI Lombard', insurance_company: 'ICICI Lombard',
+        payee_name: 'ICICI Lombard', insurance_company: 'ICICI Lombard', company_name: 'ICICI Lombard',
         policy_number: 'ICL-2025-44109', insurance_type: 'Comprehensive',
         amount: 8500, mode: 'UPI', payment_date: '2025-10-23',
         valid_from: '2025-10-23', valid_to: '2027-10-22',
@@ -758,7 +758,7 @@ function createInitialDb(): DemoDatabase {
       },
       {
         id: 'ip-003', file_number: 'F1009', customer_name: 'Sunita Rao',
-        payee_name: 'GoDigit General Insurance', insurance_company: 'GoDigit General Insurance',
+        payee_name: 'GoDigit General Insurance', insurance_company: 'GoDigit General Insurance', company_name: 'GoDigit General Insurance',
         policy_number: 'GDG-2025-99301', insurance_type: 'Comprehensive',
         amount: 14200, mode: 'RTGS', payment_date: '2025-06-01',
         valid_from: '2025-06-01', valid_to: '2027-01-05',
@@ -804,25 +804,25 @@ function createInitialDb(): DemoDatabase {
       {
         id: 'a-001', dealer_id: 'd-001', broker_id: null, party_name: 'Auto Hub Pvt Ltd', party_type: 'dealer',
         advance_date: '2025-09-05', amount: 50000, mode: 'cash', utr_cheque_number: '',
-        purpose: 'Vehicle booking advance', recovery_status: 'partial', amount_recovered: 12000,
+        purpose: 'Vehicle booking advance', recovery_status: 'partial', amount_recovered: 12000, outstanding: 38000,
         remarks: 'Partial recovery via cheque',
       },
       {
         id: 'a-002', dealer_id: null, broker_id: 'b-001', party_name: 'S. Joshi Associates', party_type: 'broker',
         advance_date: '2025-09-20', amount: 15000, mode: 'upi', utr_cheque_number: 'UPI20250920001',
-        purpose: 'Operating cash advance', recovery_status: 'fully_recovered', amount_recovered: 15000,
+        purpose: 'Operating cash advance', recovery_status: 'fully_recovered', amount_recovered: 15000, outstanding: 0,
         remarks: 'Fully settled',
       },
       {
         id: 'a-003', dealer_id: 'd-002', broker_id: null, party_name: 'City Motors', party_type: 'dealer',
         advance_date: '2025-10-01', amount: 10000, mode: 'neft', utr_cheque_number: 'NFT20251001002',
-        purpose: 'Showroom inspection advance', recovery_status: 'pending', amount_recovered: 0,
+        purpose: 'Showroom inspection advance', recovery_status: 'pending', amount_recovered: 0, outstanding: 10000,
         remarks: 'Pending next disbursement',
       },
       {
         id: 'a-004', dealer_id: null, broker_id: 'b-003', party_name: 'Ramesh Consultants', party_type: 'broker',
         advance_date: '2025-10-15', amount: 8000, mode: 'cash', utr_cheque_number: '',
-        purpose: 'File processing advance', recovery_status: 'partial', amount_recovered: 5000,
+        purpose: 'File processing advance', recovery_status: 'partial', amount_recovered: 5000, outstanding: 3000,
         remarks: 'Balance pending from broker',
       },
     ],

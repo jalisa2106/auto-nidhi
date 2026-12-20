@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
-  User, Mail, Phone, Shield, Edit3, Save, X,
+  ArrowLeft, User, Mail, Phone, Shield, Edit3, Save, X,
   Lock, Eye, EyeOff, Calendar, CheckCircle, Clock,
 } from 'lucide-react'
 // Standalone demo: profile changes persist in localStorage
@@ -66,6 +67,7 @@ function fmt(iso: string) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default function DataEntryProfilePage() {
+  const navigate = useNavigate()
   const [profile, setProfile] = useState<UserProfile>(readCurrentUser)
   const [editing, setEditing] = useState(false)
   const [editForm, setEditForm] = useState<UserProfile>(readCurrentUser)
@@ -168,6 +170,19 @@ export default function DataEntryProfilePage() {
 
   return (
     <div style={{ maxWidth: 720, margin: '0 auto', paddingBottom: 32 }}>
+
+      <button
+        type="button"
+        onClick={() => navigate(-1)}
+        style={{
+          display: 'inline-flex', alignItems: 'center', gap: 6,
+          background: '#fff', border: '1px solid #e2e8f0', borderRadius: 8,
+          padding: '6px 12px', fontSize: 13, fontWeight: 600, color: '#475569',
+          cursor: 'pointer', marginBottom: 16,
+        }}
+      >
+        <ArrowLeft size={14} /> Back
+      </button>
 
       {/* Banner */}
       {banner && (

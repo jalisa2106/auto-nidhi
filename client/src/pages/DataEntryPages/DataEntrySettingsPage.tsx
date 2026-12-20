@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
-  Bell, Monitor, Clock, Info, Shield, CheckCircle,
+  ArrowLeft, Bell, Monitor, Clock, Info, Shield, CheckCircle,
   ChevronDown, ChevronUp,
 } from 'lucide-react'
 import { adminSettingsApi } from '../../api/services'
@@ -74,6 +75,7 @@ function Section({ title, icon, open, onToggle, children }: {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default function DataEntrySettingsPage() {
+  const navigate = useNavigate()
   const [prefs, setPrefs] = useState<NotifPref[]>(DEFAULT_PREFS)
   const [prefSaved, setPrefSaved] = useState(false)
   const [prefLoading, setPrefLoading] = useState(false)
@@ -137,6 +139,19 @@ export default function DataEntrySettingsPage() {
 
   return (
     <div style={{ maxWidth: 720, margin: '0 auto', paddingBottom: 32 }}>
+
+      <button
+        type="button"
+        onClick={() => navigate(-1)}
+        style={{
+          display: 'inline-flex', alignItems: 'center', gap: 6,
+          background: '#fff', border: '1px solid #e2e8f0', borderRadius: 8,
+          padding: '6px 12px', fontSize: 13, fontWeight: 600, color: '#475569',
+          cursor: 'pointer', marginBottom: 16,
+        }}
+      >
+        <ArrowLeft size={14} /> Back
+      </button>
 
       <div style={{ marginBottom: 24 }}>
         <h2 style={{ fontSize: 20, fontWeight: 800, color: '#0f172a', margin: 0 }}>Account Settings</h2>

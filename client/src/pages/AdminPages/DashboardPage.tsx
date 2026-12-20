@@ -181,6 +181,22 @@ export default function DashboardPage() {
   const isAdmin = role === 'admin'
   const isAccountant = role === 'accountant'
   const canManageCustomers = !isAccountant // Data Entry and Admin can manage customers
+  const route = (path: string) => {
+    if (!isAccountant) return path
+    const map: Record<string, string> = {
+      '/files': '/accountant/files',
+      '/payments/in': '/accountant/payments/in',
+      '/payments/out': '/accountant/payments/out',
+      '/commissions/in': '/accountant/commission/in',
+      '/commissions/out': '/accountant/commission/out',
+      '/rto-payments': '/accountant/rto-payments',
+      '/insurance-payments': '/accountant/insurance-payments',
+      '/expenses': '/accountant/expenses',
+      '/advances': '/accountant/advances',
+      '/loans': '/accountant/files',
+    }
+    return map[path] || '/accountant/files'
+  }
 
   useEffect(() => {
     try {
@@ -216,7 +232,7 @@ export default function DashboardPage() {
           activity: data.activity || [],
         })
 
-        if (data.admin?.name) {
+        if (isAdmin && data.admin?.name) {
           setUserName(data.admin.name)
           // Broadcast the fresh name so the Top Navigation Bar updates instantly
           window.dispatchEvent(new CustomEvent('user_name_sync', { detail: data.admin.name }))
@@ -291,7 +307,7 @@ export default function DashboardPage() {
               </div>
             </div>
             <div style={{ display: 'flex', gap: 10 }}>
-              <Link to="/files" className="btn btn-primary btn-sm">Manage Files</Link>
+              <Link to={route('/files')} className="btn btn-primary btn-sm">Manage Files</Link>
               {canManageCustomers && (
                 <Link to="/customers" className="btn btn-outline btn-sm">Manage Customers</Link>
               )}
@@ -299,7 +315,7 @@ export default function DashboardPage() {
           </div>
 
           <div className="db-kpi-grid">
-            <div className="db-kpi-card db-kpi-blue" onClick={() => navigate('/files')}>
+            <div className="db-kpi-card db-kpi-blue" onClick={() => navigate(route('/files'))}>
               <div className="db-kpi-icon"><FolderOpen size={22} /></div>
               <div className="db-kpi-body">
                 <div className="db-kpi-label">Active Files</div>
@@ -313,7 +329,7 @@ export default function DashboardPage() {
               <ChevronRight size={16} className="db-kpi-arrow" />
             </div>
 
-            <div className="db-kpi-card db-kpi-green" onClick={() => navigate('/payments/in')}>
+            <div className="db-kpi-card db-kpi-green" onClick={() => navigate(route('/payments/in'))}>
               <div className="db-kpi-icon"><TrendingUp size={22} /></div>
               <div className="db-kpi-body">
                 <div className="db-kpi-label">Payment IN (MTD)</div>
@@ -325,7 +341,7 @@ export default function DashboardPage() {
               <ChevronRight size={16} className="db-kpi-arrow" />
             </div>
 
-            <div className="db-kpi-card db-kpi-red" onClick={() => navigate('/payments/out')}>
+            <div className="db-kpi-card db-kpi-red" onClick={() => navigate(route('/payments/out'))}>
               <div className="db-kpi-icon"><TrendingDown size={22} /></div>
               <div className="db-kpi-body">
                 <div className="db-kpi-label">Payment OUT (MTD)</div>
@@ -337,7 +353,7 @@ export default function DashboardPage() {
               <ChevronRight size={16} className="db-kpi-arrow" />
             </div>
 
-            <div className="db-kpi-card db-kpi-gold" onClick={() => navigate('/commissions/in')}>
+            <div className="db-kpi-card db-kpi-gold" onClick={() => navigate(route('/commissions/in'))}>
               <div className="db-kpi-icon"><BadgePercent size={22} /></div>
               <div className="db-kpi-body">
                 <div className="db-kpi-label">Commission Received</div>
@@ -352,7 +368,7 @@ export default function DashboardPage() {
 
           {/* ── Extended KPI row ── */}
           <div className="db-kpi-grid db-kpi-grid-5">
-            <div className="db-kpi-card" style={{ background: 'linear-gradient(135deg,#fdf4ff,#fae8ff)', cursor: 'pointer' }} onClick={() => navigate('/expenses')}>
+            <div className="db-kpi-card" style={{ background: 'linear-gradient(135deg,#fdf4ff,#fae8ff)', cursor: 'pointer' }} onClick={() => navigate(route('/expenses'))}>
               <div className="db-kpi-icon" style={{ background: '#f3e8ff', color: '#7c3aed' }}><ReceiptText size={20} /></div>
               <div className="db-kpi-body">
                 <div className="db-kpi-label">Expenses (MTD)</div>
@@ -362,7 +378,7 @@ export default function DashboardPage() {
               <ChevronRight size={16} className="db-kpi-arrow" />
             </div>
 
-            <div className="db-kpi-card" style={{ background: 'linear-gradient(135deg,#fff7ed,#ffedd5)', cursor: 'pointer' }} onClick={() => navigate('/rto-payments')}>
+            <div className="db-kpi-card" style={{ background: 'linear-gradient(135deg,#fff7ed,#ffedd5)', cursor: 'pointer' }} onClick={() => navigate(route('/rto-payments'))}>
               <div className="db-kpi-icon" style={{ background: '#fed7aa', color: '#c2410c' }}><MapPin size={20} /></div>
               <div className="db-kpi-body">
                 <div className="db-kpi-label">RTO Payments (MTD)</div>
@@ -372,7 +388,7 @@ export default function DashboardPage() {
               <ChevronRight size={16} className="db-kpi-arrow" />
             </div>
 
-            <div className="db-kpi-card" style={{ background: 'linear-gradient(135deg,#f0f9ff,#e0f2fe)', cursor: 'pointer' }} onClick={() => navigate('/advances')}>
+            <div className="db-kpi-card" style={{ background: 'linear-gradient(135deg,#f0f9ff,#e0f2fe)', cursor: 'pointer' }} onClick={() => navigate(route('/advances'))}>
               <div className="db-kpi-icon" style={{ background: '#bae6fd', color: '#0369a1' }}><Wallet size={20} /></div>
               <div className="db-kpi-body">
                 <div className="db-kpi-label">Advances Outstanding</div>
@@ -382,7 +398,7 @@ export default function DashboardPage() {
               <ChevronRight size={16} className="db-kpi-arrow" />
             </div>
 
-            <div className="db-kpi-card" style={{ background: 'linear-gradient(135deg,#f0fdf4,#dcfce7)', cursor: 'pointer' }} onClick={() => navigate('/loans')}>
+            <div className="db-kpi-card" style={{ background: 'linear-gradient(135deg,#f0fdf4,#dcfce7)', cursor: 'pointer' }} onClick={() => navigate(route('/loans'))}>
               <div className="db-kpi-icon" style={{ background: '#bbf7d0', color: '#15803d' }}><CreditCard size={20} /></div>
               <div className="db-kpi-body">
                 <div className="db-kpi-label">Total Loan Book</div>
@@ -392,7 +408,7 @@ export default function DashboardPage() {
               <ChevronRight size={16} className="db-kpi-arrow" />
             </div>
 
-            <div className="db-kpi-card" style={{ background: 'linear-gradient(135deg,#fffbeb,#fef3c7)', cursor: 'pointer' }} onClick={() => navigate('/insurance-payments')}>
+            <div className="db-kpi-card" style={{ background: 'linear-gradient(135deg,#fffbeb,#fef3c7)', cursor: 'pointer' }} onClick={() => navigate(route('/insurance-payments'))}>
               <div className="db-kpi-icon" style={{ background: '#fde68a', color: '#92400e' }}><ShieldAlert size={20} /></div>
               <div className="db-kpi-body">
                 <div className="db-kpi-label">Insurance Paid (MTD)</div>
@@ -407,7 +423,7 @@ export default function DashboardPage() {
             <div className="db-card db-pipeline">
               <div className="db-card-header">
                 <div className="db-card-title"><Activity size={16} /> File Pipeline</div>
-                <Link to="/files" className="db-see-all">View all <ArrowRight size={12} /></Link>
+                <Link to={route('/files')} className="db-see-all">View all <ArrowRight size={12} /></Link>
               </div>
               <div className="db-pipeline-grid">
                 {pipelineCounts.map((p) => (
@@ -415,7 +431,7 @@ export default function DashboardPage() {
                     key={p.status}
                     className="db-pipeline-item"
                     style={{ background: p.bg, cursor: 'pointer' }}
-                    onClick={() => navigate('/files')}
+                    onClick={() => navigate(route('/files'))}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
                       <span style={{ width: 8, height: 8, borderRadius: '50%', background: p.dot, flexShrink: 0 }} />
@@ -446,7 +462,7 @@ export default function DashboardPage() {
             <div className="db-card">
               <div className="db-card-header">
                 <div className="db-card-title"><ShieldAlert size={16} /> Insurance Expiring Soon</div>
-                <Link to="/insurance-payments" className="db-see-all">Manage <ArrowRight size={12} /></Link>
+                <Link to={route('/insurance-payments')} className="db-see-all">Manage <ArrowRight size={12} /></Link>
               </div>
               {dashboard.insurance_expiring.length === 0 ? (
                 <div className="db-empty"><CheckCircle2 size={28} color="#16a34a" /><span>All policies up to date</span></div>
@@ -473,7 +489,7 @@ export default function DashboardPage() {
             <div className="db-card">
               <div className="db-card-header">
                 <div className="db-card-title"><FolderOpen size={16} /> Recent Files</div>
-                <Link to="/files" className="db-see-all">All files <ArrowRight size={12} /></Link>
+                <Link to={route('/files')} className="db-see-all">All files <ArrowRight size={12} /></Link>
               </div>
               <div className="data-table-wrapper">
               <table className="db-mini-table">
@@ -491,7 +507,7 @@ export default function DashboardPage() {
                     const status = f.status_label || normalizeStatus(f.status)
                     const sc = STATUS_COLOR[status] || STATUS_COLOR.Draft
                     return (
-                      <tr key={f.id} onClick={() => navigate(`/files/${f.id}`)} style={{ cursor: 'pointer' }}>
+                      <tr key={f.id} onClick={() => navigate(isAccountant ? '/accountant/files' : `/files/${f.id}`)} style={{ cursor: 'pointer' }}>
                         <td><span className="db-file-id">{f.display_id || f.file_number || f.id}</span></td>
                         <td style={{ fontWeight: 500, color: 'var(--gray-800)' }}>{f.customer}</td>
                         <td>

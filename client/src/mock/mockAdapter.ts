@@ -1000,6 +1000,9 @@ export const mockAdapter: AxiosAdapter = async (config) => {
           email: 'staff@autonidhi.demo',
           phone: '9820001002',
         },
+        files_needing_attention: custFiles
+          .filter((f) => ['draft', 'login', 'under_process'].includes(String(f.status).toLowerCase()))
+          .map((f) => ({ file_number: f.file_number, status: f.status, days_old: 5 })),
         total_files: custFiles.length,
         active_files: custFiles.filter((f) => !['completed', 'cancelled'].includes(f.status)).length,
         verified_docs: db.customer_documents.filter((d) => d.status === 'verified').length,
@@ -1021,11 +1024,50 @@ export const mockAdapter: AxiosAdapter = async (config) => {
   if (path === '/portal/files' && method === 'get') {
     return makeResponse(config, db.files.slice(0, 4))
   }
+  const portalFileDetailMatch = path.match(/^\/portal\/files\/([^/]+)$/)
+  if (portalFileDetailMatch && method === 'get') {
+    const file = db.files.find((f) => f.id === portalFileDetailMatch[1] || f.file_number === portalFileDetailMatch[1]) || db.files[0]
+    return makeResponse(config, {
+      ...file,
+      documents: db.customer_documents.slice(0, 5),
+      history: [
+        { id: 'h-1', type: 'file_created', timestamp: file.created_at, title: 'File Created', actor: 'System' },
+        { id: 'h-2', type: 'status_changed', timestamp: file.updated_at || file.created_at, title: 'Status Updated', description: `Current status: ${String(file.status).replace(/_/g, ' ')}`, new_status: file.status, actor: file.assigned_to || 'Aditya Rao' },
+      ],
+    })
+  }
   if (path === '/portal/payments' && method === 'get') {
-    return makeResponse(config, db.payments_in.slice(0, 4))
+    return makeResponse(
+      config,
+      db.payments_in.slice(0, 4).map((p) => {
+        const file = db.files.find((f) => f.id === p.file_id || f.file_number === p.file_number)
+        return {
+          ...p,
+          file_number: p.file_number || '',
+          file_type: p.file_type || file?.file_type || 'new_vehicle',
+          payment_mode: p.payment_mode || 'UPI',
+          payment_amount: Number(p.payment_amount ?? p.paid_amount ?? 0),
+          paid_amount: Number(p.paid_amount ?? p.payment_amount ?? 0),
+          remaining_amount: Number(p.remaining_amount ?? 0),
+          remarks: p.remarks || '',
+        }
+      })
+    )
   }
   if (path === '/portal/insurance' && method === 'get') {
-    return makeResponse(config, db.insurance_payments.filter((i) => !i.is_deleted))
+    return makeResponse(
+      config,
+      db.insurance_payments
+        .filter((i) => !i.is_deleted)
+        .map((i) => ({
+          ...i,
+          company_name: i.company_name || i.insurance_company || i.payee_name || '',
+          insurance_type_name: i.insurance_type_name || i.insurance_type || 'Comprehensive',
+          policy_number: i.policy_number || '',
+          file_number: i.file_number || '',
+          premium_amount: Number(i.premium_amount ?? i.amount ?? 0),
+        }))
+    )
   }
   if (path === '/portal/documents' && method === 'get') {
     return makeResponse(config, db.customer_documents)
